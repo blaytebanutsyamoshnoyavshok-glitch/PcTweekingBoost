@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Boost — Ускорь свой компьютер</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #05071a;
+    color: #e6ecff;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* АНИМИРОВАННЫЙ ФОН */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(600px circle at 20% 20%, rgba(0,212,255,0.12), transparent 60%),
+      radial-gradient(600px circle at 80% 80%, rgba(123,47,247,0.12), transparent 60%),
+      #05071a;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 40px 30px, -40px -30px; }
+  }
+
+  /* ХЕДЕР */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(5,7,26,0.75);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0,212,255,0.15);
+  }
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+  }
+  nav { display: flex; align-items: center; }
+  nav a {
+    color: #aab4d8;
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 15px;
+    position: relative;
+    transition: color .3s;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg,#00d4ff,#7b2ff7);
+    transition: width .3s;
+  }
+  nav a:hover { color: #fff; }
+  nav a:hover::after { width: 100%; }
+
+  .nav-btn {
+    margin-left: 28px;
+    padding: 10px 22px;
+    border-radius: 40px;
+    background: linear-gradient(90deg,#00d4ff,#7b2ff7);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 14px;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .nav-btn::after { display: none; }
+  .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,212,255,.4); }
+
+  /* ГЕРОЙ */
+  .hero {
+    text-align: center;
+    padding: 120px 20px 100px;
+    position: relative;
+  }
+  .hero .tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid rgba(0,212,255,.4);
+    border-radius: 40px;
+    font-size: 13px;
+    color: #00d4ff;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    background: linear-gradient(90deg,#00d4ff,#7b2ff7 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 20px;
+    color: #97a3cc;
+    max-width: 720px;
+    margin: 0 auto 44px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* КНОПКИ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform .3s, box-shadow .3s, background .3s;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg,#00d4ff,#7b2ff7);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,212,255,.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(123,47,247,.5);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #e6ecff;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .btn-ghost:hover {
+    border-color: #00d4ff;
+    color: #00d4ff;
+    transform: translateY(-4px);
+  }
+
+  /* СЕКЦИИ */
+  section { padding: 90px 50px; }
+  .section-title {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .section-title span {
+    background: linear-gradient(90deg,#00d4ff,#7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-sub {
+    text-align: center;
+    color: #7f8ab3;
+    max-width: 600px;
+    margin: 0 auto 60px;
+    font-size: 17px;
+  }
+
+  /* КАРТОЧКИ */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(19,26,58,.9), rgba(10,14,39,.9));
+    border: 1px solid rgba(30,42,90,.9);
+    border-radius: 20px;
+    padding: 40px 34px;
+    transition: transform .4s, border-color .4s, box-shadow .4s;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(135deg,#00d4ff,#7b2ff7);
+    border-radius: 22px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity .4s;
+  }
+  .card:hover {
+    transform: translateY(-10px);
+    border-color: transparent;
+    box-shadow: 0 20px 45px rgba(0,212,255,.2);
+  }
+  .card:hover::before { opacity: .35; }
+  .card-icon {
+    font-size: 46px;
+    margin-bottom: 18px;
+    display: inline-block;
+    filter: drop-shadow(0 4px 10px rgba(0,212,255,.4));
+  }
+  .card h3 {
+    color: #00d4ff;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .card p { color: #97a3cc; font-size: 15px; }
+
+  /* БЛОК "ЧТО ВНУТРИ" */
+  .inside-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .inside-block {
+    background: linear-gradient(160deg, rgba(19,26,58,.9), rgba(10,14,39,.9));
+    border: 1px solid rgba(30,42,90,.9);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 28px;
+    transition: border-color .3s;
+  }
+  .inside-block:hover { border-color: rgba(0,212,255,.4); }
+
+  .inside-block h3 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg,#00d4ff,#7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  .inside-block p {
+    color: #97a3cc;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .inside-block .highlight {
+    color: #00d4ff;
+    font-weight: 600;
+  }
+
+  /* Список с галочками */
+  .feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #e6ecff;
+    font-size: 16px;
+    padding: 10px 0;
+    line-height: 1.4;
+  }
+  .feature-list li::before {
+    content: '✓';
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#00d4ff,#7b2ff7);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  /* Программы удалённого доступа */
+  .remote-programs {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .remote-programs span {
+    padding: 10px 20px;
+    background: rgba(0,212,255,.1);
+    border: 1px solid rgba(0,212,255,.35);
+    border-radius: 40px;
+    color: #00d4ff;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 30px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(30,42,90,.9), rgba(10,14,39,.9));
+    border: 1px solid rgba(0,212,255,.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,212,255,.15), transparent 50%);
+    animation: rotate 12s linear infinite;
+    z-index: 0;
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .cta > * { position: relative; z-index: 1; }
+  .cta h2 { font-size: 38px; margin-bottom: 16px; color: #fff; }
+  .cta p { color: #97a3cc; margin-bottom: 34px; font-size: 18px; }
+
+  /* ФУТЕР */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(30,42,90,.9);
+    color: #7f8ab3;
+    margin-top: 40px;
+  }
+  footer a { color: #00d4ff; text-decoration: none; transition: color .3s; }
+  footer a:hover { color: #7b2ff7; text-decoration: underline; }
+
+  /* АДАПТИВ */
+  @media (max-width: 768px) {
+    header { padding: 15px 20px; }
+    nav a { margin-left: 14px; font-size: 13px; }
+    .nav-btn { padding: 8px 16px; margin-left: 14px; }
+    .hero { padding: 70px 20px 60px; }
+    .hero h1 { font-size: 38px; }
+    .hero p { font-size: 16px; }
+    section { padding: 60px 20px; }
+    .section-title { font-size: 28px; }
+    .cta h2 { font-size: 26px; }
+    .cta p { font-size: 16px; }
+    .btn { padding: 14px 28px; font-size: 15px; }
+    .inside-block { padding: 28px; }
+    .inside-block h3 { font-size: 20px; }
+    .feature-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- ХЕДЕР -->
+<header>
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">⚡ PC Boost</div>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#inside">Что внутри</a>
+    <a class="nav-btn" href="https://t.me/ProTweeking" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+</header>
+
+<!-- ГЕРОЙ -->
+<section class="hero">
+  <div class="tag">⚡ Настройка · Оптимизация · Буст</div>
+  <h1>Ускорь свой ПК до максимума</h1>
+  <p>Полная настройка Windows, оптимизация под игры и техподдержка 24/7. Игры, работа, монтаж — всё будет летать.</p>
+  <div class="hero-buttons">
+    <a href="https://t.me/ProTweeking" target="_blank" rel="noopener" class="btn btn-primary">🚀 Написать в Telegram</a>
+    <a href="#inside" class="btn btn-ghost">Что внутри?</a>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services">
+  <h2 class="section-title">Наши <span>услуги</span></h2>
+  <p class="section-sub">Комплексная настройка твоего компьютера под игры и работу</p>
+  <div class="services">
+    <div class="card">
+      <div class="card-icon">🧹</div>
+      <h3>Чистка системы</h3>
+      <p>Удаление мусора, вирусов, оптимизация автозагрузки и реестра для мгновенной работы Windows.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚀</div>
+      <h3>Разгон и настройка</h3>
+      <p>Правильная настройка BIOS, разгон компонентов и оптимизация под игры и рабочие задачи.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ЧТО ВНУТРИ -->
+<section id="inside">
+  <h2 class="section-title">Что <span>внутри?</span></h2>
+  <p class="section-sub">Полная настройка Windows и помощь с переустановкой</p>
+  <div class="inside-wrap">
+
+    <!-- Что внутри -->
+    <div class="inside-block">
+      <h3>🪟 Что внутри?</h3>
+      <p><span class="highlight">Полная настройка Windows</span></p>
+      <p>Установка Windows 11 и помощь с переустановкой.</p>
+    </div>
+
+    <!-- Через что -->
+    <div class="inside-block">
+      <h3>💻 Через что будем настраивать?</h3>
+      <p>Программа для удалённого доступа —</p>
+      <div class="remote-programs">
+        <span>AnyDesk</span>
+        <span>RuDesktop</span>
+        <span>RustDesk</span>
+      </div>
+      <p style="margin-top:18px;">Весь процесс настройки будете видеть на своём экране</p>
+    </div>
+
+    <!-- Что буду делать -->
+    <div class="inside-block">
+      <h3>⚙️ Что буду делать?</h3>
+      <ul class="feature-list">
+        <li>Полная настройка Windows</li>
+        <li>Настройка сети (пинг, hit-reg)</li>
+        <li>Гайды по CS2</li>
+        <li>BIOS-рекомендации</li>
+        <li>Настройка девайсов: мышь, монитор, клавиатура</li>
+        <li>Техподдержка 24/7</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta">
+    <h2>Готов ускорить свой компьютер?</h2>
+    <p>Напиши нам в Telegram — бесплатно проконсультируем и скажем, что именно улучшит твой ПК.</p>
+    <a href="https://t.me/ProTweeking" target="_blank" rel="noopener" class="btn btn-primary">💬 Перейти в Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 PC Boost. Все права защищены.</p>
+  <p style="margin-top:10px; font-size:14px;">Связь: <a href="https://t.me/ProTweeking" target="_blank" rel="noopener">@ProTweeking</a></p>
+</footer>
+
+<script>
+  /* ===== ПЛАВНЫЙ СКРОЛЛ ДЛЯ ЯКОРЕЙ ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
